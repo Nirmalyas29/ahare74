@@ -293,6 +293,19 @@
   }
 }
 
+@theme {
+  --animate-wiggle: wiggle 0.5s ease-in-out;
+  --animate-spin-slow: spin 14s linear infinite;
+  @keyframes wiggle { 25% { rotate: -18deg; } 75% { rotate: 18deg; } }
+}
+body { overflow-x: clip; }
+/* tilted headings and scalloped band edges */
+main section h2 { rotate: -1.5deg; }
+section.bg-secondary, section.bg-primary { position: relative; }
+section.bg-secondary::before, section.bg-primary::before { content: ''; position: absolute; inset: -11px 0 auto; height: 12px; color: inherit; background: radial-gradient(circle at 12px 12px, var(--edge) 12px, transparent 12.5px) 0 0 / 24px 12px repeat-x; }
+section.bg-secondary { --edge: var(--color-secondary); }
+section.bg-primary { --edge: var(--color-primary); }
+
 /* ---- Sticker cafe layer (unlayered, so it wins) ---- */
 h1,h2,h3 { font-weight: 800; }
 .bg-alpona { background-image: radial-gradient(color-mix(in oklab, var(--color-terracotta) 16%, transparent) 2px, transparent 2.5px); background-size: 22px 22px; }

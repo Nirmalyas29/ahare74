@@ -39,6 +39,16 @@ export default function Hero() {
           <div className="sticker relative aspect-[4/5] overflow-hidden rounded-[2rem] bg-[#fbdc9f]">
             {image ? <Photo src={image} alt="" priority /> : <img src={artwork} alt={SITE.name.bn} className="h-full w-full object-contain p-3" />}
           </div>
+          {HOME.hero.badge && (
+            <div aria-hidden="true" className="absolute -top-6 right-0 z-10 h-28 w-28 sm:h-32 sm:w-32">
+              <svg viewBox="0 0 100 100" className="animate-spin-slow h-full w-full">
+                <circle cx="50" cy="50" r="48" fill="#f6b73c" stroke="#4a1812" strokeWidth="2.5" />
+                <path id="ring" d="M50 14a36 36 0 1 1-.1 0" fill="none" />
+                <text fontSize="11" fontWeight="800" fill="#4a1812"><textPath href="#ring" textLength="220">{HOME.hero.badge}</textPath></text>
+              </svg>
+              <span className="absolute inset-0 grid place-items-center text-3xl">☕</span>
+            </div>
+          )}
           <LogoMark
             alt="আহারে ৭৪"
             className="absolute -bottom-8 -left-3 h-28 w-28 shadow-lifted ring-4 ring-surface sm:-left-10 sm:h-36 sm:w-36"

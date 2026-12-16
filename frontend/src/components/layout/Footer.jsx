@@ -5,7 +5,7 @@ import { ROUTES } from '@/constants/routes'
 
 const YEAR = new Date().getFullYear()
 const PENDING = 'To be added'
-const heading = 'text-[0.78rem] font-medium tracking-[0.22em] text-mustard uppercase'
+const heading = 'text-xl font-extrabold text-mustard'
 const link = 'link-draw inline-block py-1.5 text-cream/85 hover:text-mustard'
 
 /**
@@ -37,7 +37,7 @@ export default function Footer() {
         </div>
 
         <nav aria-label="Footer">
-          <h2 className={heading}>Explore</h2>
+          <h2 className={heading}>{SITE.footer.explore}</h2>
           <ul className="mt-4">
             {[...NAV_LINKS, { label: 'Your order', to: ROUTES.cart }].map(({ to, label }) => (
               <li key={to}>
@@ -48,7 +48,7 @@ export default function Footer() {
         </nav>
 
         <div>
-          <h2 className={heading}>Get in touch</h2>
+          <h2 className={heading}>{SITE.footer.touch}</h2>
           <dl className="mt-4 space-y-3">
             {details.map(([icon, label, value, href]) => (
               <div key={label} className="flex gap-3">
@@ -62,7 +62,7 @@ export default function Footer() {
         </div>
 
         <div>
-          <h2 className={heading}>Follow us</h2>
+          <h2 className={heading}>{SITE.footer.follow}</h2>
           <ul className="mt-4">
             {social.map(([name, url]) => (
               <li key={name}>

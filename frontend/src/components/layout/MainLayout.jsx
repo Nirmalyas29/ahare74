@@ -10,6 +10,7 @@ import FaqChatbot from './FaqChatbot'
 import Footer from './Footer'
 import Header from './Header'
 import MobileCartBar from './MobileCartBar'
+import OfferSticker from './OfferSticker'
 import SocialRail from './SocialRail'
 
 /** Shell shared by every public page: skip link, header, routed content, feedback, footer, floating cart bar. */
@@ -48,6 +49,7 @@ export default function MainLayout() {
       {!onAdmin && (
         <>
           <SocialRail />
+          <OfferSticker raised={count > 0} />
           <FaqChatbot raised={count > 0} />
         </>
       )}

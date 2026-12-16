@@ -60,8 +60,19 @@ export const SECTIONS = [
           text: text('Line under the headline', 300),
           primaryCta: text('WhatsApp button label', 40),
           secondaryCta: text('Menu button label', 40),
+          badge: text('Spinning round badge text (empty hides it)', 40),
           stickers: { type: 'list', label: 'Hero sticker', of: 'text', max: 6, itemMax: 40 },
           image: image('Background photo', TALL),
+        },
+      },
+      spinner: {
+        type: 'group',
+        label: 'Dish picker game',
+        of: {
+          show: { type: 'bool', label: 'Show on the home page' },
+          title: text('Heading', 80),
+          text: text('Line under the heading', 200),
+          button: text('Button label', 40),
         },
       },
       highlights: {
@@ -388,6 +399,10 @@ export const SECTIONS = [
       name: { type: 'group', label: 'Brand name', of: { en: text('English', 60), bn: text('Bengali', 60) } },
       taglineBn: text('Bengali tagline', 60),
       tagline: text('Tagline', 200),
+      offer: text('Offer pop-up (leave empty to hide)', 120, { nullable: true }),
+      showSocial: { type: 'bool', label: 'Show Facebook and Instagram buttons on the right edge' },
+      nav: { type: 'group', label: 'Menu bar labels', of: { home: text('Home link', 40), menu: text('Menu link', 40), about: text('About link', 40), contact: text('Contact link', 40) } },
+      footer: { type: 'group', label: 'Footer headings', of: { explore: text('Links heading', 40), touch: text('Contact heading', 40), follow: text('Social heading', 40) } },
       marquee: { type: 'list', label: 'Scrolling strip message', of: 'text', max: 10, itemMax: 60 },
       description: text('Description used by search engines', 300),
       contact: {

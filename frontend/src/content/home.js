@@ -13,9 +13,11 @@ export const HOME = {
     text: 'Good food, good mood: tea and coffee, fries and snacks, Chinese and curries, served for long conversations.',
     image: null,
     primaryCta: 'Order on WhatsApp',
+    badge: 'আহারে ৭৪ • খাও আড্ডা দাও •',
     secondaryCta: 'Peek the menu',
     stickers: ['চা + আড্ডা', 'Good food, good mood', 'Sip & gossip'],
   },
+  spinner: { show: true, title: 'আজ কী খাবে?', text: 'Can’t decide? Let the cafe pick for you.', button: 'Surprise me' },
   highlights: {
     eyebrow: 'আমাদের পছন্দের',
     title: 'Cafe favourites',

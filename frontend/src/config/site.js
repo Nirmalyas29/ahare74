@@ -9,6 +9,10 @@ export const SITE = {
   // From the menu artwork: "Eat... Sip... Gossip" and "Good Food Good Mood".
   taglineBn: 'খাও, চুমুক দাও, আড্ডা দাও',
   tagline: 'Eat… Sip… Gossip. Good food, good mood.',
+  offer: null,
+  showSocial: true,
+  nav: { home: 'Home', menu: 'Menu', about: 'About', contact: 'Contact' },
+  footer: { explore: 'Explore', touch: 'Get in touch', follow: 'Follow us' },
   marquee: ['Eat… Sip… Gossip', 'গরম চা, জমাটি আড্ডা', 'Good food, good mood'],
   description:
     'আহারে ৭৪ — eat, sip, gossip. Tea, coffee, sandwiches, fries, Chinese, chicken, fish and curries.',
@@ -26,8 +30,8 @@ export const SITE = {
 
 /** Primary navigation, shared by the header, mobile menu and footer. */
 export const NAV_LINKS = [
-  { label: 'Home', to: ROUTES.home, end: true },
-  { label: 'Menu', to: ROUTES.menu },
-  { label: 'About', to: ROUTES.about },
-  { label: 'Contact', to: ROUTES.contact },
+  { get label() { return SITE.nav.home }, to: ROUTES.home, end: true },
+  { get label() { return SITE.nav.menu }, to: ROUTES.menu },
+  { get label() { return SITE.nav.about }, to: ROUTES.about },
+  { get label() { return SITE.nav.contact }, to: ROUTES.contact },
 ]

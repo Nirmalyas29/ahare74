@@ -35,26 +35,24 @@ const NETWORKS = [
 ]
 
 export default function SocialRail() {
-  const shown = NETWORKS.filter((n) => isWebLink(SITE.social?.[n.key]))
-  if (!shown.length) return null
-
+  if (!SITE.showSocial) return null
   return (
     <nav aria-label="Social media" className="fixed top-1/2 right-0 z-30 flex -translate-y-1/2 flex-col items-end gap-2">
-      {shown.map((n) => (
-        <a
-          key={n.key}
-          href={SITE.social[n.key]}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={`${n.label} (opens in a new tab)`}
-          className={`group flex h-11 items-center rounded-l-full pr-3 pl-3 text-white shadow-lifted outline-offset-2 focus-visible:outline-2 focus-visible:outline-mustard ${n.tint}`}
-        >
-          {n.icon}
-          <span className="ml-0 max-w-0 overflow-hidden text-sm font-medium whitespace-nowrap opacity-0 transition-all duration-300 group-hover:ml-2 group-hover:max-w-[6rem] group-hover:opacity-100 group-focus-visible:ml-2 group-focus-visible:max-w-[6rem] group-focus-visible:opacity-100 motion-reduce:transition-none">
-            {n.label}
-          </span>
-        </a>
-      ))}
+      {NETWORKS.map((n, i) => {
+        const url = SITE.social?.[n.key]
+        const live = isWebLink(url)
+        const Tag = live ? 'a' : 'button'
+        const link = live ? { href: url, target: '_blank', rel: 'noopener noreferrer' } : { type: 'button' }
+        return (
+          <Tag key={n.key} {...link} aria-label={live ? n.label : `${n.label}, link coming soon`}
+            className={`group flex h-10 items-center rounded-l-2xl border-2 border-r-0 border-cocoa px-2.5 text-white shadow-[-3px_3px_0_var(--color-cocoa)] transition-all hover:pr-5 sm:h-12 sm:px-3.5 ${i % 2 ? 'hover:rotate-3' : 'hover:-rotate-3'} ${n.tint}`}>
+            <span className="group-hover:animate-wiggle">{n.icon}</span>
+            <span className="max-w-0 overflow-hidden text-sm font-bold whitespace-nowrap transition-all duration-300 group-hover:ml-2 group-hover:max-w-40 group-focus-visible:ml-2 group-focus-visible:max-w-40">
+              {live ? n.label : `${n.label} soon`}
+            </span>
+          </Tag>
+        )
+      })}
     </nav>
   )
 }
