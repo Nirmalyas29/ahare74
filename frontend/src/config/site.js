@@ -18,9 +18,9 @@ export const SITE = {
     'আহারে ৭৪ — eat, sip, gossip. Tea, coffee, sandwiches, fries, Chinese, chicken, fish and curries.',
   // Contact details and social links. While a value is empty (''), the footer shows "To be added".
   contact: {
-    whatsappNumber: '', // TODO: add the cafe's WhatsApp number. Digits only, with country code and no "+" (e.g. 91XXXXXXXXXX)
+    whatsappNumber: '917044220289', // digits only, with country code
     whatsappMessage: "Hello আহারে ৭৪, I'd like to place an order.",
-    phone: '',
+    phone: '+91 70442 20289',
     email: '',
     address: '',
     hours: '',

@@ -17,7 +17,8 @@ import SocialRail from './SocialRail'
 export default function MainLayout() {
   const { count } = useCart()
   const cartOpen = useCartOpen()
-  const onAdmin = useLocation().pathname.startsWith(ROUTES.admin)
+  const { pathname } = useLocation()
+  const onAdmin = pathname.startsWith(ROUTES.admin)
 
   // If an admin saves in another tab, refresh when the visitor comes back to this one.
   useEffect(() => {
@@ -50,7 +51,8 @@ export default function MainLayout() {
         <>
           <SocialRail />
           <OfferSticker raised={count > 0} />
-          <FaqChatbot raised={count > 0} />
+          {/* Kept off the checkout page so it never covers the order button. */}
+          {pathname !== ROUTES.cart && <FaqChatbot raised={count > 0} />}
         </>
       )}
       <ScrollRestoration />

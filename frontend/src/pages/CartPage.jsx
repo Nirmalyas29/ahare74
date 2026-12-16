@@ -9,7 +9,7 @@ import { useContentVersion } from '@/lib/content'
 import { cn } from '@/lib/cn'
 import { indiaNow, money, priceItems, whatsappOrderMessage } from '@/lib/order'
 import { placeOrder } from '@/lib/placeOrder'
-import { whatsappUrl } from '@/lib/whatsapp'
+import { whatsappNumber, whatsappUrl } from '@/lib/whatsapp'
 import { apiClient } from '@/services'
 
 const FIELDS = {
@@ -44,7 +44,7 @@ export function Component() {
   const attempts = useRef({})
   const items = Object.entries(cart).map(([id, qty]) => ({ id, qty }))
   const priced = priceItems(items)
-  const hasNumber = SITE.contact.whatsappNumber.replace(/\D/g, '') !== ''
+  const hasNumber = whatsappNumber() !== ''
 
   const submit = async (e) => {
     e.preventDefault()
