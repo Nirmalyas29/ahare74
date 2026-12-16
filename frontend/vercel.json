@@ -1,0 +1,6 @@
+{
+  "framework": null,
+  "installCommand": "node diag-install.mjs",
+  "buildCommand": "node diag-build.mjs",
+  "outputDirectory": "diag-out"
+}
