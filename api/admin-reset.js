@@ -24,7 +24,7 @@ export default async function handler(req, res) {
     const limit = await rateLimit({ scope: 'admin-reset', identifier: getClientIp(req), limit: 5, windowSeconds: 900, failOpen: false })
     if (!limit.allowed) return send(res, 429, { message: 'Too many attempts. Try again later.' })
   } catch {
-    return send(res, 503, { message: 'Reset is unavailable: check the Upstash Redis configuration.' })
+    return send(res, 503, { message: 'Reset is unavailable: check the database configuration.' })
   }
 
   const body = await readJson(req)

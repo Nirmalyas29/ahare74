@@ -48,7 +48,7 @@ describe('PostgreSQL integration', { skip: !base && 'set TEST_DATABASE_URL to ru
   })
 
   it('migrates, and migrating again changes nothing', async () => {
-    assert.deepEqual(await migrate(client), ['001_orders.sql'])
+    assert.deepEqual(await migrate(client), ['001_orders.sql', '002_content_admin.sql', '003_images.sql', '004_postgres_fallbacks.sql'])
     assert.deepEqual(await migrate(client), [])
     await client.query(readFileSync(new URL('../db/migrations/001_orders.sql', import.meta.url), 'utf8'))
   })

@@ -27,7 +27,8 @@ function withTimeout(promise, ms) {
 
 /**
  * GET /api/health
- * 200 when the API is up and Redis answers PING, otherwise 503.
+ * 200 when the primary database answers. Redis is checked when configured,
+ * but is optional: PostgreSQL is the source of truth.
  * Never returns credentials or raw error details.
  */
 export default async function handler(req, res) {
@@ -39,17 +40,32 @@ export default async function handler(req, res) {
   }
 
   const base = { service: SERVICE, timestamp: new Date().toISOString() }
-
   const configStatus = redisConfigStatus()
+
+  // No Redis configured: PostgreSQL alone is enough to serve the site.
+  if (configStatus === 'not-configured') {
+    const db = await dbStatus()
+    if (db === 'connected') {
+      return res.status(200).json({ ok: true, ...base, redis: configStatus, db })
+    }
+    return res.status(503).json({
+      ok: false,
+      ...base,
+      redis: configStatus,
+      db,
+      message:
+        db === 'connection-failed'
+          ? 'Could not reach PostgreSQL. Check DATABASE_URL / POSTGRES_URL and that the database is active.'
+          : 'Set UPSTASH_REDIS_REST_URL and UPSTASH_REDIS_REST_TOKEN, or a REDIS_URL, in the Vercel project environment variables. Alternatively configure PostgreSQL (DATABASE_URL).',
+    })
+  }
+
   if (configStatus !== 'ok') {
     return res.status(503).json({
       ok: false,
       ...base,
       redis: configStatus,
-      message:
-        configStatus === 'invalid-config'
-          ? 'UPSTASH_REDIS_REST_URL must be the https:// REST URL from the Upstash console.'
-          : 'Set UPSTASH_REDIS_REST_URL and UPSTASH_REDIS_REST_TOKEN, or a REDIS_URL, in the Vercel project environment variables.',
+      message: 'UPSTASH_REDIS_REST_URL must be the https:// REST URL from the Upstash console.',
     })
   }
 

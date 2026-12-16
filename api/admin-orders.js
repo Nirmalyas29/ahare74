@@ -2,6 +2,7 @@ import { STATUSES } from '../frontend/src/lib/order.js'
 import { isAdmin } from '../server/lib/adminAuth.js'
 import { dbConfigured, query, transaction } from '../server/lib/db.js'
 import { readJson, send } from '../server/lib/http.js'
+import { ensureSchema } from '../server/lib/schema.js'
 
 const COLUMNS = `id, status, customer_name, phone, address, to_char(preferred_date,'YYYY-MM-DD') AS preferred_date,
   preferred_time::text, instructions, items, total::float8, created_at, updated_at`
@@ -12,9 +13,10 @@ const isOrderId = (s) => typeof s === 'string' && /^[A-Za-z0-9-]{1,40}$/.test(s)
 /** GET ?id= | ?from&to&q&status&page — read orders. PATCH {id, from, status} — change status. */
 export default async function handler(req, res) {
   if (!isAdmin(req)) return send(res, 401, { message: 'Please sign in.' })
-  if (!dbConfigured()) return send(res, 503, { message: 'DATABASE_URL is not configured.' })
+  if (!dbConfigured()) return send(res, 503, { message: 'PostgreSQL is not configured. Set DATABASE_URL or POSTGRES_URL in Vercel.' })
 
   try {
+    await ensureSchema()
     if (req.method === 'GET') {
       const p = new URL(req.url, 'http://localhost').searchParams
       if (p.get('id')) {

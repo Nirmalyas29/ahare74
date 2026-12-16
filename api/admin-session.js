@@ -53,7 +53,7 @@ export default async function handler(req, res) {
     const limit = await rateLimit({ scope: 'admin-login', identifier: getClientIp(req), limit: 5, windowSeconds: 300, failOpen: false })
     if (!limit.allowed) return send(res, 429, { message: 'Too many attempts. Try again in a few minutes.' })
   } catch {
-    return send(res, 503, { message: 'Sign-in is unavailable: check the Upstash Redis configuration.' })
+    return send(res, 503, { message: 'Sign-in is unavailable: check the database configuration.' })
   }
 
   const body = await readJson(req)

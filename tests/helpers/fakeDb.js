@@ -13,6 +13,8 @@ export function startFakeDb() {
     admins: [],
     content: [],
     images: [],
+    rateLimits: new Map(),
+    tempStore: new Map(),
     log: [], // every statement, in order: { sql, params }
     released: [], // the argument of every client.release()
     failures: [], // [regex, error] pairs
@@ -30,6 +32,7 @@ export function startFakeDb() {
     if (failure) throw failure[1]
 
     const result = (rows) => ({ rows: structuredClone(rows), rowCount: rows.length })
+    if (sql === 'SELECT 1') return result([{ '?column?': 1 }])
     if (sql === 'BEGIN') snapshot = structuredClone({ orders: db.orders, history: db.history })
     else if (sql === 'ROLLBACK') Object.assign(db, snapshot)
     else if (sql === 'COMMIT') snapshot = undefined
@@ -79,6 +82,36 @@ export function startFakeDb() {
       const before = db.images.length
       if (!used) db.images = db.images.filter((i) => i.id !== params[0])
       return { rows: [], rowCount: before - db.images.length }
+    } else if (sql.startsWith('INSERT INTO rate_limits')) {
+      const [key, windowSeconds] = params
+      const existing = db.rateLimits.get(key)
+      const live = existing && existing.expiresAt > Date.now()
+      const count = live ? existing.count + 1 : 1
+      db.rateLimits.set(key, {
+        count,
+        expiresAt: live ? existing.expiresAt : Date.now() + Number(windowSeconds) * 1000,
+      })
+      return result([{ count }])
+    } else if (sql.startsWith('DELETE FROM rate_limits')) {
+      for (const [key, entry] of db.rateLimits) if (entry.expiresAt <= Date.now()) db.rateLimits.delete(key)
+      return result([])
+    } else if (sql.startsWith('SELECT value FROM temp_store')) {
+      const entry = db.tempStore.get(params[0])
+      if (!entry || entry.expiresAt <= Date.now()) return result([])
+      return result([{ value: entry.value }])
+    } else if (sql.startsWith('INSERT INTO temp_store')) {
+      const [key, value, ttlSeconds] = params
+      db.tempStore.set(key, { value: JSON.parse(value), expiresAt: Date.now() + Number(ttlSeconds) * 1000 })
+      return result([])
+    } else if (sql.startsWith('UPDATE temp_store SET expires_at')) {
+      const [key, ttlSeconds] = params
+      const entry = db.tempStore.get(key)
+      if (!entry || entry.expiresAt <= Date.now()) return result([])
+      entry.expiresAt = Date.now() + Number(ttlSeconds) * 1000
+      return result([{ key }])
+    } else if (sql.startsWith('DELETE FROM temp_store')) {
+      db.tempStore.delete(params[0])
+      return result([])
     } else if (sql.startsWith('SELECT key, value FROM site_content')) return result(db.content)
     else if (sql.startsWith('INSERT INTO site_content')) {
       const [key, value] = params

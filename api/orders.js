@@ -3,6 +3,7 @@ import { indiaNow, priceItems, validateCustomer } from '../frontend/src/lib/orde
 import { getMenu } from '../server/lib/content.js'
 import { dbConfigured, query, transaction } from '../server/lib/db.js'
 import { readJson, send } from '../server/lib/http.js'
+import { ensureSchema } from '../server/lib/schema.js'
 import { getClientIp, rateLimit } from '../server/lib/rateLimit.js'
 
 const NOT_PLACED = 'Your order has not been placed.'
@@ -28,6 +29,7 @@ export default async function handler(req, res) {
   if (typeof body?.requestId !== 'string' || !UUID.test(body.requestId)) return send(res, 400, { message: `Invalid request. ${NOT_PLACED}` })
 
   try {
+    await ensureSchema()
     // Look for a saved copy first: a retry must succeed even if the menu or the clock has moved on since.
     const saved = (await query(BY_REQUEST, [body.requestId])).rows[0]
     if (saved) return send(res, 200, { order: saved })
