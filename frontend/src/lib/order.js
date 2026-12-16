@@ -69,7 +69,7 @@ export function validateCustomer(input, now = new Date()) {
 
 export function whatsappOrderMessage(o) {
   return [
-    `Hello Cafe Adda 18, I would like to order.`,
+    `Hello আহারে ৭৪, I would like to order.`,
     `Order ID: ${o.id}`,
     `Name: ${o.customer_name}`,
     `Phone: ${o.phone}`,

@@ -13,7 +13,7 @@ export default function WeekendSpecials() {
         <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-2">
           <div>
             <p lang="bn" className="font-bengali text-2xl text-mustard-300">{MENU.meta.weekendEyebrow}</p>
-            <h2 id="weekend-heading" className="mt-1 text-4xl font-medium text-cream sm:text-5xl">Weekend specials</h2>
+            <h2 id="weekend-heading" className="mt-1 text-4xl font-medium text-cream sm:text-5xl">{MENU.meta.weekendTitle}</h2>
           </div>
           <p className="text-sm text-cream/70 sm:hidden">Swipe to see all →</p>
         </div>

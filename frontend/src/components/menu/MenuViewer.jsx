@@ -91,8 +91,8 @@ export default function MenuViewer({ className }) {
                   <div key={`${url}-${i}`} className="flex min-h-[50dvh] w-full shrink-0 snap-center items-center justify-center p-3 sm:p-5">
                     <img
                       src={url}
-                      alt={`${MENU.hero?.alt || 'Cafe Adda 18 menu'} — page ${i + 1}`}
-                      className="max-h-[72dvh] w-full rounded-[0.25rem] object-contain"
+                      alt={`${MENU.hero?.alt || 'আহারে ৭৪ menu'} — page ${i + 1}`}
+                      className="max-h-[72dvh] w-full rounded-2xl object-contain"
                     />
                   </div>
                 ))}

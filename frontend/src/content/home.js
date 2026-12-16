@@ -12,6 +12,9 @@ export const HOME = {
     title: 'Eat… Sip… Gossip.',
     text: 'Good food, good mood: tea and coffee, fries and snacks, Chinese and curries, served for long conversations.',
     image: null,
+    primaryCta: 'Order on WhatsApp',
+    secondaryCta: 'Peek the menu',
+    stickers: ['চা + আড্ডা', 'Good food, good mood', 'Sip & gossip'],
   },
   highlights: {
     eyebrow: 'আমাদের পছন্দের',
@@ -40,7 +43,7 @@ export const HOME = {
     image: null,
     paragraphs: [
       'In Bengal, adda is more than a chat: it is a cup of tea, something fried and no one in a hurry.',
-      'Cafe Adda 18 is a place for exactly that: eat, sip and gossip.',
+      'আহারে ৭৪ is a place for exactly that: eat, sip and gossip.',
     ],
   },
   catering: {
@@ -48,7 +51,7 @@ export const HOME = {
     title: 'Planning a get-together?',
     text: 'Tell us about your occasion on WhatsApp.',
     cta: 'Enquire about an event',
-    message: "Hello Cafe Adda 18, I'd like to ask about food for an occasion.",
+    message: "Hello আহারে ৭৪, I'd like to ask about food for an occasion.",
   },
   order: {
     title: 'Ready to order?',

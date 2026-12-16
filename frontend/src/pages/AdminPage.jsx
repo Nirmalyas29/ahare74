@@ -146,7 +146,7 @@ export function Component() {
                 type="button"
                 onClick={() => setView(tab.key)}
                 aria-current={view === tab.key ? 'page' : undefined}
-                className={`rounded-full px-4 py-2 text-left font-medium lg:rounded-xl ${
+                className={`rounded-full border-2 border-cocoa px-4 py-2 text-left font-bold ${
                   view === tab.key ? 'bg-primary text-cream' : 'bg-cream-light text-ink hover:bg-mustard-100'
                 }`}
               >

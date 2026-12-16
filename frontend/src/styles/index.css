@@ -1,7 +1,7 @@
 @import 'tailwindcss';
 
 /*
- * Cafe Adda 18 design tokens.
+ * আহারে ৭৪ design tokens.
  * Token NAMES (terracotta, mustard, forest, cocoa, cream) are kept from the original theme so every component
  * keeps working; their VALUES are the cafe palette: terracotta = logo red, forest = leaf olive, cocoa = ink brown.
  * Everything visual (colour, type, radius, shadow, motion) is defined here once
@@ -13,61 +13,61 @@
   /* ---- Brand colours ---------------------------------------------------- */
 
   /* Red #B0191F — primary */
-  --color-terracotta: #b0191f;
-  --color-terracotta-50: color-mix(in oklab, #b0191f 8%, white);
-  --color-terracotta-100: color-mix(in oklab, #b0191f 16%, white);
-  --color-terracotta-200: color-mix(in oklab, #b0191f 30%, white);
-  --color-terracotta-300: color-mix(in oklab, #b0191f 50%, white);
-  --color-terracotta-400: color-mix(in oklab, #b0191f 75%, white);
-  --color-terracotta-dark: color-mix(in oklab, #b0191f 82%, black);
-  --color-terracotta-darker: color-mix(in oklab, #b0191f 62%, black);
+  --color-terracotta: #d2080d;
+  --color-terracotta-50: color-mix(in oklab, #d2080d 8%, white);
+  --color-terracotta-100: color-mix(in oklab, #d2080d 16%, white);
+  --color-terracotta-200: color-mix(in oklab, #d2080d 30%, white);
+  --color-terracotta-300: color-mix(in oklab, #d2080d 50%, white);
+  --color-terracotta-400: color-mix(in oklab, #d2080d 75%, white);
+  --color-terracotta-dark: color-mix(in oklab, #d2080d 82%, black);
+  --color-terracotta-darker: color-mix(in oklab, #d2080d 62%, black);
 
   /* Mustard #D6A23A — accent */
-  --color-mustard: #d6a23a;
-  --color-mustard-50: color-mix(in oklab, #d6a23a 10%, white);
-  --color-mustard-100: color-mix(in oklab, #d6a23a 20%, white);
-  --color-mustard-200: color-mix(in oklab, #d6a23a 38%, white);
-  --color-mustard-300: color-mix(in oklab, #d6a23a 58%, white);
-  --color-mustard-400: color-mix(in oklab, #d6a23a 80%, white);
-  --color-mustard-dark: color-mix(in oklab, #d6a23a 82%, black);
-  --color-mustard-darker: color-mix(in oklab, #d6a23a 62%, black);
+  --color-mustard: #f6b73c;
+  --color-mustard-50: color-mix(in oklab, #f6b73c 10%, white);
+  --color-mustard-100: color-mix(in oklab, #f6b73c 20%, white);
+  --color-mustard-200: color-mix(in oklab, #f6b73c 38%, white);
+  --color-mustard-300: color-mix(in oklab, #f6b73c 58%, white);
+  --color-mustard-400: color-mix(in oklab, #f6b73c 80%, white);
+  --color-mustard-dark: color-mix(in oklab, #f6b73c 82%, black);
+  --color-mustard-darker: color-mix(in oklab, #f6b73c 62%, black);
 
   /* Cream #FBF0D6 — page background / surfaces */
-  --color-cream: #fbf0d6;
-  --color-cream-light: color-mix(in oklab, #fbf0d6 55%, white);
-  --color-cream-dark: color-mix(in oklab, #fbf0d6 90%, #d6a23a);
-  --color-cream-deep: color-mix(in oklab, #fbf0d6 78%, #d6a23a);
+  --color-cream: #fff3da;
+  --color-cream-light: color-mix(in oklab, #fff3da 55%, white);
+  --color-cream-dark: color-mix(in oklab, #fff3da 90%, #f6b73c);
+  --color-cream-deep: color-mix(in oklab, #fff3da 78%, #f6b73c);
 
   /* Leaf olive #55662B — secondary */
-  --color-forest: #55662b;
-  --color-forest-50: color-mix(in oklab, #55662b 8%, white);
-  --color-forest-100: color-mix(in oklab, #55662b 16%, white);
-  --color-forest-200: color-mix(in oklab, #55662b 30%, white);
-  --color-forest-300: color-mix(in oklab, #55662b 50%, white);
-  --color-forest-400: color-mix(in oklab, #55662b 75%, white);
-  --color-forest-dark: color-mix(in oklab, #55662b 80%, black);
-  --color-forest-darker: color-mix(in oklab, #55662b 60%, black);
+  --color-forest: #56651f;
+  --color-forest-50: color-mix(in oklab, #56651f 8%, white);
+  --color-forest-100: color-mix(in oklab, #56651f 16%, white);
+  --color-forest-200: color-mix(in oklab, #56651f 30%, white);
+  --color-forest-300: color-mix(in oklab, #56651f 50%, white);
+  --color-forest-400: color-mix(in oklab, #56651f 75%, white);
+  --color-forest-dark: color-mix(in oklab, #56651f 80%, black);
+  --color-forest-darker: color-mix(in oklab, #56651f 60%, black);
 
   /* Ink brown #3A1E14 — text / dark surfaces */
-  --color-cocoa: #3a1e14;
-  --color-cocoa-50: color-mix(in oklab, #3a1e14 8%, white);
-  --color-cocoa-100: color-mix(in oklab, #3a1e14 16%, white);
-  --color-cocoa-200: color-mix(in oklab, #3a1e14 30%, white);
-  --color-cocoa-300: color-mix(in oklab, #3a1e14 50%, white);
-  --color-cocoa-400: color-mix(in oklab, #3a1e14 72%, white);
-  --color-cocoa-dark: color-mix(in oklab, #3a1e14 78%, black);
+  --color-cocoa: #4a1812;
+  --color-cocoa-50: color-mix(in oklab, #4a1812 8%, white);
+  --color-cocoa-100: color-mix(in oklab, #4a1812 16%, white);
+  --color-cocoa-200: color-mix(in oklab, #4a1812 30%, white);
+  --color-cocoa-300: color-mix(in oklab, #4a1812 50%, white);
+  --color-cocoa-400: color-mix(in oklab, #4a1812 72%, white);
+  --color-cocoa-dark: color-mix(in oklab, #4a1812 78%, black);
 
   /* ---- Typography ------------------------------------------------------- */
   /* Latin glyphs come from the first family, Bengali glyphs fall through to
      the Bengali face — so one stack works for mixed-script text. */
-  --font-display: 'Cormorant Garamond', 'Tiro Bangla', 'Noto Serif Bengali', Georgia, serif;
-  --font-sans: 'Jost', 'Hind Siliguri', 'Noto Sans Bengali', system-ui, sans-serif;
-  --font-bengali: 'Tiro Bangla', 'Noto Serif Bengali', serif;
+  --font-display: 'Baloo Da 2', system-ui, sans-serif;
+  --font-sans: 'Anek Bangla', system-ui, sans-serif;
+  --font-bengali: 'Baloo Da 2', system-ui, sans-serif;
 
   /* ---- Shape & depth ---------------------------------------------------- */
-  --radius-card: 0.375rem;
-  --shadow-soft: 0 1px 1px rgb(58 30 20 / 5%), 0 10px 28px -14px rgb(58 30 20 / 22%);
-  --shadow-lifted: 0 2px 3px rgb(58 30 20 / 7%), 0 24px 48px -20px rgb(58 30 20 / 34%);
+  --radius-card: 1.5rem;
+  --shadow-soft: 4px 4px 0 var(--color-cocoa);
+  --shadow-lifted: 8px 8px 0 var(--color-cocoa);
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 
   /* ---- Motion ----------------------------------------------------------- */
@@ -137,7 +137,7 @@
     @apply font-display text-ink;
     line-height: 1.18;
     letter-spacing: -0.012em;
-    font-weight: 500;
+    font-weight: 800;
     text-wrap: balance;
   }
 
@@ -292,3 +292,21 @@
     input, textarea, select { font-size: 16px; }
   }
 }
+
+/* ---- Sticker cafe layer (unlayered, so it wins) ---- */
+h1,h2,h3 { font-weight: 800; }
+.bg-alpona { background-image: radial-gradient(color-mix(in oklab, var(--color-terracotta) 16%, transparent) 2px, transparent 2.5px); background-size: 22px 22px; }
+.gingham { background-image: linear-gradient(90deg, rgb(210 8 13 / 14%) 50%, transparent 0), linear-gradient(rgb(210 8 13 / 14%) 50%, transparent 0); background-size: 32px 32px; }
+.sticker { border: 2.5px solid var(--color-cocoa); box-shadow: var(--shadow-soft); }
+/* the dotted band on the logo mug */
+.story-paar { height: 1.1rem; background: radial-gradient(circle, #fff 4px, transparent 5px) 0 0 / 22px 100%, var(--color-terracotta); }
+.eyebrow { text-transform: none; letter-spacing: 0; font-size: 1rem; font-weight: 700; background: var(--color-mustard); color: var(--color-cocoa); border: 2px solid var(--color-cocoa); border-radius: 99px; padding: 0.1rem 0.9rem; rotate: -2deg; }
+.eyebrow::before, .eyebrow-center::after { display: none; }
+.arch-outline { border: 2.5px solid var(--color-cocoa); border-radius: 2rem; background: var(--color-terracotta); rotate: 3deg; }
+.ticket-tear { border-top: 3px dashed color-mix(in oklab, var(--color-cocoa) 35%, transparent); position: relative; }
+.ticket-tear::before, .ticket-tear::after { content: ''; position: absolute; top: -13px; width: 22px; height: 22px; border-radius: 99px; background: var(--color-cream); border: 2.5px solid var(--color-cocoa); }
+.ticket-tear::before { left: -13px; } .ticket-tear::after { right: -13px; }
+.marquee { display: flex; width: max-content; animation: marquee 28s linear infinite; }
+.marquee:hover { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .marquee { animation: none; } }

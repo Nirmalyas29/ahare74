@@ -24,7 +24,7 @@ export function Component() {
 
   return (
     <>
-      <Seo title="Contact & Party Orders" description="Food enquiries and party or event enquiries for Cafe Adda 18." />
+      <Seo title="Contact & Party Orders" description="Food enquiries and party or event enquiries for আহারে ৭৪." />
 
       <section className="bg-alpona bg-surface">
         <Container className="max-w-3xl py-12 text-center sm:py-16">

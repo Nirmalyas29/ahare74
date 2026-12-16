@@ -2,7 +2,7 @@
  * Menu data — the single source for the Menu page. Shaped so an admin panel / API can replace it later
  * (same fields, loaded from a service instead of imported).
  *
- * Source: the Cafe Adda 18 printed menu. Names and prices below are copied from it as printed, including its
+ * Source: the আহারে ৭৪ printed menu. Names and prices below are copied from it as printed, including its
  * playful section names (Sip and Gossip, Knotty Noodles, Filthy-fish, Garam Masala…). Descriptions only repeat
  * what the menu itself says (piece counts, which menu section a dish belongs to) — nothing is invented.
  * Photos are not set yet; dishes show a decorative placeholder until an image is uploaded from Admin → Menu.
@@ -113,11 +113,13 @@ const ITEMS = [
 export const MENU = {
   hero: {
     buttonLabel: 'Check menu', // opens the popup slideshow of the menu photos below
-    alt: 'The Cafe Adda 18 printed menu',
+    alt: 'The আহারে ৭৪ printed menu',
     // The two printed menu pages, shown only in the "Check menu" popup. Replace from Admin → Menu.
     photos: [{ image: '/images/menu-page-1.jpg' }, { image: '/images/menu-page-2.jpg' }],
   },
   meta: {
+    title: 'Our Menu',
+    weekendTitle: 'Weekend specials',
     currencySymbol: '₹', // only used once a dish has a price
     eyebrow: 'আমাদের মেনু', // small Bengali line above the /menu heading
     weekendEyebrow: 'সপ্তাহান্তের বিশেষ', // the weekend band on the menu page (hidden while no dish is flagged)

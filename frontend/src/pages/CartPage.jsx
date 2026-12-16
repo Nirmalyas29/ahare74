@@ -102,7 +102,7 @@ export function Component() {
   const notices = (
     <>
       {!hasNumber && <p role="alert" className="font-medium text-primary">Online ordering is not open yet: our WhatsApp number has not been set up.</p>}
-      {failure && <p role="alert" className="rounded-[0.25rem] border-2 border-primary p-3 font-medium">{failure}</p>}
+      {failure && <p role="alert" className="rounded-2xl border-2 border-primary p-3 font-medium">{failure}</p>}
     </>
   )
 
@@ -119,7 +119,7 @@ export function Component() {
           min={key === 'date' ? indiaNow().slice(0, 10) : undefined}
           onChange={(e) => setValues((v) => ({ ...v, [key]: e.target.value }))}
           aria-invalid={errors[key] ? true : undefined}
-          className="mt-1.5 block w-full min-w-0 rounded-[0.25rem] border border-cocoa/25 bg-white px-4 py-3 font-normal transition-colors focus:border-primary aria-invalid:border-2 aria-invalid:border-primary"
+          className="mt-1.5 block w-full min-w-0 rounded-2xl border border-cocoa/25 bg-white px-4 py-3 font-normal transition-colors focus:border-primary aria-invalid:border-2 aria-invalid:border-primary"
         />
         {errors[key] && <span className="mt-1 block text-sm font-medium text-primary">{errors[key]}</span>}
       </label>

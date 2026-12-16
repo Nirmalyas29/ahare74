@@ -13,11 +13,11 @@ export const STORY = {
 
   hero: {
     titleBn: 'আড্ডার গল্প',
-    title: 'The story of Cafe Adda 18',
+    title: 'The story of আহারে ৭৪',
     lede: 'Eat… Sip… Gossip. A table, a cup of tea and good company.',
     intro: null,
     introPrompt: 'Who started the cafe and why, in two or three sentences.',
-    portrait: { src: null, alt: 'The Cafe Adda 18 team', label: 'Founder or team photo', hint: 'Upright photo, 4:5, soft daylight' },
+    portrait: { src: null, alt: 'The আহারে ৭৪ team', label: 'Founder or team photo', hint: 'Upright photo, 4:5, soft daylight' },
   },
 
   hands: {
@@ -74,11 +74,11 @@ export const STORY = {
     title: 'A message from us',
     paragraphs: null, // array of strings, e.g. ['First paragraph.', 'Second paragraph.']
     prompt: 'A short note to the people who will eat here, in the owner’s own words.',
-    photo: { src: null, alt: 'Inside Cafe Adda 18', label: 'The cafe', hint: 'A relaxed, candid photo, 4:5' },
+    photo: { src: null, alt: 'Inside আহারে ৭৪', label: 'The cafe', hint: 'A relaxed, candid photo, 4:5' },
   },
 
   meal: {
-    title: 'How a table at Cafe Adda 18 usually goes',
+    title: 'How a table at আহারে ৭৪ usually goes',
     intro: 'A rough guide to the menu, from the first cup to the last plate. Every table does it a little differently.',
     courses: [
       { bn: 'চুমুক', en: 'Sip', about: 'Tea, coffee, lassi, lime soda or a mojito while you settle in.', family: null },

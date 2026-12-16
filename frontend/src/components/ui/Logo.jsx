@@ -4,7 +4,7 @@ import { SITE } from '@/config/site'
 import { ROUTES } from '@/constants/routes'
 import { cn } from '@/lib/cn'
 
-/** The Cafe Adda 18 red mug as a circular badge (the artwork's own parchment colour fills the circle). */
+/** The আহারে ৭৪ red mug as a circular badge (the artwork's own parchment colour fills the circle). */
 export function LogoMark({ className, alt = '' }) {
   return (
     <span className={cn('inline-flex h-11 w-11 shrink-0 overflow-hidden rounded-full bg-[#f8e8ce] ring-1 ring-mustard/60', className)}>
@@ -23,18 +23,8 @@ export default function Logo({ tone = 'dark', className, onClick }) {
       className={cn('inline-flex items-center gap-3', className)}
     >
       <LogoMark />
-      <span className="flex flex-col leading-none">
-        <span className={cn('font-bengali text-xl', tone === 'light' ? 'text-cream' : 'text-cocoa')}>
-          {SITE.name.bn}
-        </span>
-        <span
-          className={cn(
-            'mt-1 font-display text-xs font-semibold tracking-[0.12em] uppercase sm:tracking-[0.28em]',
-            tone === 'light' ? 'text-mustard' : 'text-primary',
-          )}
-        >
-          {SITE.name.en}
-        </span>
+      <span lang="bn" className={cn('font-bengali text-2xl leading-none font-extrabold', tone === 'light' ? 'text-cream' : 'text-primary')}>
+        {SITE.name.bn}
       </span>
     </Link>
   )

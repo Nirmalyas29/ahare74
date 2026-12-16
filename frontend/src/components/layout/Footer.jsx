@@ -26,7 +26,7 @@ export default function Footer() {
   ]
 
   return (
-    <footer className="bg-secondary text-cream">
+    <footer className="bg-cocoa text-cream">
       <div aria-hidden="true" className="story-paar" />
       <Container className="grid gap-12 py-14 sm:grid-cols-2 lg:grid-cols-[1.6fr_0.6fr_1.1fr_0.7fr] lg:gap-14 lg:py-20">
         <div className="max-w-sm sm:col-span-2 lg:col-span-1">
@@ -81,7 +81,7 @@ export default function Footer() {
 
       <div className="border-t border-cream/15">
         <Container className="flex flex-col gap-1 py-5 text-sm text-cream/65 sm:flex-row sm:items-center sm:justify-between">
-          <span>© {YEAR} {SITE.name.en} ({SITE.name.bn}). All rights reserved.</span>
+          <span>© {YEAR} {SITE.name.en} . All rights reserved.</span>
           <span lang="bn" className="font-bengali text-base text-mustard/80">{SITE.taglineBn}</span>
         </Container>
       </div>

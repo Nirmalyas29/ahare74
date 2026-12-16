@@ -1,4 +1,4 @@
-﻿# Cafe Adda 18 (ক্যাফে আড্ডা ১৮)
+# আহারে ৭৪
 
 Kolkata-style adda cafe (Eat… Sip… Gossip) — React + Vite + Tailwind frontend, Vercel Serverless Functions, Upstash Redis for temporary state, PostgreSQL for orders.
 

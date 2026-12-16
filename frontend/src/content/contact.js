@@ -14,14 +14,14 @@ export const CONTACT = {
     title: 'Food enquiries',
     text: 'Ask about a dish, check what is available, or talk about an order.',
     cta: 'Ask on WhatsApp',
-    message: "Hello Cafe Adda 18, I have a question about your food.",
+    message: "Hello আহারে ৭৪, I have a question about your food.",
   },
   catering: {
     eyebrow: 'পার্টি ও অনুষ্ঠান',
     title: 'Party and event orders',
     text: 'Tell us about the day, the people and the place.',
     confirm: 'Sending an enquiry does not make a booking. Menu, price, delivery and availability will be confirmed with you personally.',
-    message: "Hello Cafe Adda 18, I'd like to ask about food for an occasion.",
+    message: "Hello আহারে ৭৪, I'd like to ask about food for an occasion.",
   },
   occasions: [
     { id: 'birthday', label: 'Birthday', bn: 'জন্মদিন' },

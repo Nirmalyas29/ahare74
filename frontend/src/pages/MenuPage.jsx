@@ -20,11 +20,11 @@ export function Component() {
 
   return (
     <>
-      <Seo title="Menu" description="Browse the Cafe Adda 18 menu: tea and coffee, sandwiches, burgers, fries and snacks, Chinese, chicken, fish and curries." />
+      <Seo title="Menu" description="Browse the আহারে ৭৪ menu: tea and coffee, sandwiches, burgers, fries and snacks, Chinese, chicken, fish and curries." />
       <section className="bg-alpona bg-surface py-12 sm:py-16">
         <Container className="max-w-3xl text-center">
           <p lang="bn" className="animate-fade-up font-bengali text-2xl text-primary">{MENU.meta.eyebrow}</p>
-          <h1 className="animate-fade-up mt-2 text-6xl font-medium sm:text-7xl" style={{ animationDelay: '120ms' }}>Our Menu</h1>
+          <h1 className="animate-fade-up mt-2 text-6xl font-medium sm:text-7xl" style={{ animationDelay: '120ms' }}>{MENU.meta.title}</h1>
           <MenuViewer className="mt-7" />
           <MenuDownload center />
         </Container>

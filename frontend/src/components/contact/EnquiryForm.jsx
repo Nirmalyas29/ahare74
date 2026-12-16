@@ -7,7 +7,7 @@ import { enquiryText, MESSAGE_LIMIT, submitEnquiry, today, validateEnquiry } fro
 
 const EMPTY = { name: '', phone: '', date: '', occasion: '', guests: '', location: '', message: '' }
 const ORDER = Object.keys(EMPTY)
-const input = 'mt-1 block w-full min-w-0 rounded-[0.25rem] border border-cocoa/25 bg-white px-4 py-3 text-base transition-colors focus:border-primary aria-invalid:border-2 aria-invalid:border-primary'
+const input = 'mt-1 block w-full min-w-0 rounded-2xl border border-cocoa/25 bg-white px-4 py-3 text-base transition-colors focus:border-primary aria-invalid:border-2 aria-invalid:border-primary'
 
 function Field({ id, label, error, hint, className, children }) {
   return (
@@ -81,7 +81,7 @@ export default function EnquiryForm() {
               ? 'Your details are complete. Send them to us on WhatsApp to finish.'
               : 'Your details are complete, but online enquiries are not connected yet, so we have not received them.'}
         </p>
-        <pre className="mt-6 rounded-[0.25rem] border border-mustard/60 bg-white p-4 text-left font-sans text-base break-words whitespace-pre-wrap">
+        <pre className="mt-6 rounded-2xl border border-mustard/60 bg-white p-4 text-left font-sans text-base break-words whitespace-pre-wrap">
           {enquiryText(values, occasion.label)}
         </pre>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
@@ -97,12 +97,12 @@ export default function EnquiryForm() {
   return (
     <form ref={formRef} onSubmit={submit} noValidate aria-label="Catering enquiry">
       {count > 0 && (
-        <p role="alert" className="mb-6 rounded-[0.25rem] border-2 border-primary bg-terracotta-50 px-4 py-3 font-medium">
+        <p role="alert" className="mb-6 rounded-2xl border-2 border-primary bg-terracotta-50 px-4 py-3 font-medium">
           Please correct {count === 1 ? '1 detail' : `${count} details`} below.
         </p>
       )}
       {status === 'failed' && (
-        <p ref={resultRef} tabIndex={-1} role="alert" className="mb-6 rounded-[0.25rem] border-2 border-primary bg-terracotta-50 px-4 py-3 font-medium">
+        <p ref={resultRef} tabIndex={-1} role="alert" className="mb-6 rounded-2xl border-2 border-primary bg-terracotta-50 px-4 py-3 font-medium">
           Your enquiry could not be sent. Your details are still here, so please try again or use WhatsApp.
         </p>
       )}

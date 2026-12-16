@@ -10,7 +10,7 @@ export default function Story() {
       <div className="grid items-center gap-14 lg:grid-cols-2 lg:gap-24">
         <div className="reveal relative mx-auto w-full max-w-md pr-4 pb-4 lg:mx-0">
           <div aria-hidden="true" className="absolute top-5 right-0 bottom-0 left-5 border border-mustard" />
-          <div className="relative aspect-[4/5] overflow-hidden rounded-[0.25rem] shadow-soft">
+          <div className="relative aspect-[4/5] overflow-hidden rounded-2xl shadow-soft">
             <Photo src={image} alt="" motif="leaf" tone="forest" />
           </div>
         </div>

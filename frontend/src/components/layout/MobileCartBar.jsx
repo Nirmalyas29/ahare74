@@ -19,7 +19,7 @@ export default function MobileCartBar() {
       <button
         type="button"
         onClick={openCart}
-        className="animate-fade-up pointer-events-auto flex w-full max-w-md items-center justify-between gap-4 rounded-[0.25rem] bg-cocoa px-5 py-3.5 text-cream shadow-lifted transition-colors hover:bg-cocoa-dark"
+        className="animate-fade-up pointer-events-auto flex w-full max-w-md items-center justify-between gap-4 rounded-2xl bg-cocoa px-5 py-3.5 text-cream shadow-lifted transition-colors hover:bg-cocoa-dark"
       >
         <span className="flex items-center gap-3">
           <Icon name="bag" />

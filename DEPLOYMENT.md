@@ -1,4 +1,4 @@
-# Deploying Cafe Adda 18 to Vercel
+# Deploying আহারে ৭৪ to Vercel
 
 One Vercel project serves the Vite site as static files and every file in `api/` as a Serverless Function on the same domain. Orders live in **PostgreSQL**; **Upstash Redis** holds only rate-limit counters and other expiring data.
 

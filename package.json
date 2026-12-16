@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Cafe Adda 18 — React + Vite + Tailwind frontend with Vercel Serverless Functions and Upstash Redis",
+  "description": "আহারে ৭৪ — React + Vite + Tailwind frontend with Vercel Serverless Functions and Upstash Redis",
   "engines": {
     "node": "22.x"
   },

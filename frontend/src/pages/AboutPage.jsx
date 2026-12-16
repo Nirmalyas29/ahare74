@@ -16,7 +16,7 @@ export function Component() {
 
   return (
     <>
-      <Seo title="Our Story" description="The story of Cafe Adda 18: eat, sip and gossip." />
+      <Seo title="Our Story" description="The story of আহারে ৭৪: eat, sip and gossip." />
 
       {/* Portrait */}
       <section className="bg-alpona bg-surface">
@@ -34,7 +34,7 @@ export function Component() {
           <figure className="mx-auto w-full max-w-md lg:max-w-lg">
             <div className="relative pr-5 pb-5">
               <div aria-hidden="true" className="arch-outline absolute top-5 right-0 bottom-0 left-5" />
-              <Frame {...hero.portrait} priority shape="relative aspect-[4/5] rounded-t-full" />
+              <Frame {...hero.portrait} priority shape="relative aspect-[4/5] rounded-3xl" />
             </div>
             <figcaption className="mt-8 text-center font-display text-2xl font-medium">{ownerName}</figcaption>
           </figure>
@@ -51,7 +51,7 @@ export function Component() {
             <Frame
               key={photo.label}
               {...photo}
-              shape={i === 1 ? 'aspect-[4/5] rounded-t-full order-first sm:col-span-2 sm:mx-auto sm:w-full sm:max-w-md lg:order-none lg:col-span-1' : 'aspect-square rounded-card'}
+              shape={i === 1 ? 'aspect-[4/5] rounded-3xl order-first sm:col-span-2 sm:mx-auto sm:w-full sm:max-w-md lg:order-none lg:col-span-1' : 'aspect-square rounded-card'}
             />
           ))}
         </div>
@@ -67,7 +67,7 @@ export function Component() {
         <ul className="mt-12 grid gap-12 md:grid-cols-3 md:gap-8">
           {traditions.items.map((item) => (
             <li key={item.en} className="mx-auto w-full max-w-sm text-center">
-              <Frame {...item.photo} shape="aspect-square rounded-t-full" />
+              <Frame {...item.photo} shape="aspect-square rounded-3xl" />
               <h3 className="mt-5">
                 <span lang="bn" className="block font-bengali text-3xl text-mustard-300">{item.bn}</span>
                 <span className="block text-2xl font-medium">{item.en}</span>

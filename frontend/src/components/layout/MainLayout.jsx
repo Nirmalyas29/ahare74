@@ -33,7 +33,7 @@ export default function MainLayout() {
     <div className={`flex min-h-screen flex-col ${count > 0 ? 'pb-20' : ''}`}>
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-[0.25rem] focus:bg-primary focus:px-5 focus:py-2 focus:text-cream"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-2xl focus:bg-primary focus:px-5 focus:py-2 focus:text-cream"
       >
         Skip to content
       </a>

@@ -25,7 +25,7 @@ export default function Weekend() {
           <ul className="divide-y divide-cream/15 border-y border-cream/15">
             {items.map((item, i) => (
               <li key={i} className="group reveal flex gap-5 py-6 sm:gap-7">
-                <div className="img-zoom h-24 w-24 shrink-0 self-start overflow-hidden rounded-[0.25rem] sm:h-32 sm:w-32">
+                <div className="img-zoom h-24 w-24 shrink-0 self-start overflow-hidden rounded-2xl sm:h-32 sm:w-32">
                   <Photo src={item.image} alt={item.title} motif={item.motif} tone="mustard" />
                 </div>
                 <div className="min-w-0 flex-1 self-center">

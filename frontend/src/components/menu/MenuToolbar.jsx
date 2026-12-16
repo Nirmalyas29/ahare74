@@ -1,7 +1,7 @@
 import { Icon } from '@/components/ui'
 import { cn } from '@/lib/cn'
 
-const chip = 'h-11 shrink-0 rounded-[0.25rem] border px-4 text-sm font-medium transition-colors duration-200 sm:h-10'
+const chip = 'h-11 shrink-0 rounded-2xl border px-4 text-sm font-medium transition-colors duration-200 sm:h-10'
 
 /** Search field + category chips. Controlled by the page. */
 export default function MenuToolbar({ categories, query, onQuery, category, onCategory, count }) {
@@ -19,7 +19,7 @@ export default function MenuToolbar({ categories, query, onQuery, category, onCa
               value={query}
               onChange={(e) => onQuery(e.target.value)}
               placeholder="Search dishes in English or Bengali"
-              className="h-11 w-full rounded-[0.25rem] border border-mustard/60 bg-cream-light pr-11 pl-12 text-base transition-colors placeholder:text-cocoa-400/80 focus:border-primary [&::-webkit-search-cancel-button]:hidden"
+              className="h-11 w-full rounded-2xl border border-mustard/60 bg-cream-light pr-11 pl-12 text-base transition-colors placeholder:text-cocoa-400/80 focus:border-primary [&::-webkit-search-cancel-button]:hidden"
             />
             {query && (
               <button type="button" aria-label="Clear search" onClick={() => onQuery('')} className="absolute top-1/2 right-1 grid h-9 w-9 -translate-y-1/2 place-items-center text-cocoa-400 hover:text-primary">

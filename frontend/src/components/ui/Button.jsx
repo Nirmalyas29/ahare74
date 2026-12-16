@@ -2,17 +2,17 @@ import { Link } from 'react-router-dom'
 import { cn } from '@/lib/cn'
 
 const base =
-  'inline-flex items-center justify-center gap-2 rounded-[0.25rem] font-medium tracking-[0.03em] whitespace-nowrap select-none ' +
+  'inline-flex items-center justify-center gap-2 rounded-full border-2 border-cocoa font-bold shadow-[3px_3px_0_var(--color-cocoa)] hover:-translate-y-0.5 whitespace-nowrap select-none ' +
   'transition-[background-color,color,border-color,box-shadow,transform] duration-300 ease-out-soft ' +
-  'active:translate-y-px focus-visible:outline-offset-4 disabled:pointer-events-none disabled:opacity-50'
+  'active:translate-y-0.5 active:shadow-none focus-visible:outline-offset-4 disabled:pointer-events-none disabled:opacity-50'
 
 const variants = {
   primary: 'bg-primary text-cream hover:bg-primary-hover hover:shadow-soft',
   secondary: 'bg-secondary text-cream hover:bg-forest-dark hover:shadow-soft',
   accent: 'bg-accent text-cocoa hover:bg-mustard-dark hover:shadow-soft',
-  outline: 'border border-primary/70 text-primary hover:border-primary hover:bg-primary hover:text-cream',
-  ghost: 'text-ink hover:bg-cream-deep',
-  outlineLight: 'border border-cream/50 text-cream hover:border-cream hover:bg-cream hover:text-cocoa',
+  outline: 'bg-white text-primary hover:bg-primary hover:text-cream',
+  ghost: 'border-transparent shadow-none text-ink hover:bg-cream-deep',
+  outlineLight: 'text-cream hover:bg-cream hover:text-cocoa',
 }
 
 const sizes = {

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { NavLink, useLocation } from 'react-router-dom'
 import { Container, Icon, Logo, WhatsAppButton } from '@/components/ui'
-import { NAV_LINKS } from '@/config/site'
+import { NAV_LINKS, SITE } from '@/config/site'
 import { ROUTES } from '@/constants/routes'
 import { useCart } from '@/features/cart/CartContext'
 import { useEscapeKey } from '@/hooks/useEscapeKey'
@@ -39,6 +39,15 @@ export default function Header() {
         scrolled || open ? 'border-mustard/40 shadow-[0_8px_24px_-18px_rgb(58_30_20/40%)]' : 'border-transparent',
       )}
     >
+      <div className="overflow-hidden bg-primary py-1 text-sm font-bold text-cream">
+        <div className="marquee">
+          {[0, 1].map((copy) => (
+            <ul key={copy} aria-hidden={copy === 1} className="flex min-w-screen shrink-0 justify-around gap-10 px-5 whitespace-nowrap">
+              {SITE.marquee.map((m, i) => <li key={i}>☕ {m}</li>)}
+            </ul>
+          ))}
+        </div>
+      </div>
       <Container className="flex h-18 items-center justify-between gap-4">
         <Logo onClick={close} />
 
@@ -56,7 +65,7 @@ export default function Header() {
             aria-label={count ? `Cart, ${count} ${count === 1 ? 'item' : 'items'}` : 'Cart, empty'}
             className={({ isActive }) =>
               cn(
-                'relative inline-flex h-11 items-center gap-2 rounded-[0.25rem] px-3 text-[0.95rem] font-medium transition-colors hover:bg-cream-deep',
+                'relative inline-flex h-11 items-center gap-2 rounded-2xl px-3 text-[0.95rem] font-medium transition-colors hover:bg-cream-deep',
                 isActive ? 'text-primary' : 'text-ink',
               )
             }
@@ -76,7 +85,7 @@ export default function Header() {
           <WhatsAppButton size="sm" className="hidden lg:inline-flex" />
           <button
             type="button"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-[0.25rem] text-ink hover:bg-cream-deep md:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-2xl text-ink hover:bg-cream-deep md:hidden"
             aria-label={open ? 'Close menu' : 'Open menu'}
             aria-expanded={open}
             aria-controls="mobile-nav"
@@ -89,7 +98,7 @@ export default function Header() {
 
       {open && (
         <>
-          <button type="button" aria-label="Close menu" tabIndex={-1} onClick={close} className="fixed inset-x-0 top-18 bottom-0 -z-10 cursor-default bg-cocoa/40 md:hidden" />
+          <button type="button" aria-label="Close menu" tabIndex={-1} onClick={close} className="fixed inset-x-0 top-26 bottom-0 -z-10 cursor-default bg-cocoa/40 md:hidden" />
           <nav id="mobile-nav" aria-label="Mobile" className="animate-sheet-in border-t border-mustard/40 bg-surface md:hidden">
             <Container className="py-3">
               {NAV_LINKS.map((link) => (

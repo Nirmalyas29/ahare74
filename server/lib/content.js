@@ -16,7 +16,7 @@ const REBRAND_AT = '2026-12-17T00:00:00+05:30'
 /** Saved sections only; reads go to the database so serverless instances cannot serve stale edits. */
 export async function getOverrides() {
   try {
-    // Rows saved before the Cafe Adda 18 rebrand belong to the previous site (Didar Heshel) and are ignored.
+    // Rows saved before the আহারে ৭৪ rebrand belong to the previous site (Didar Heshel) and are ignored.
     const { rows } = await query('SELECT key, value FROM site_content WHERE updated_at >= $1', [REBRAND_AT])
     return Object.fromEntries(rows.map((row) => [row.key, row.value]))
   } catch (error) {
