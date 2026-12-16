@@ -35,7 +35,7 @@ describe('POST /api/orders: creation', () => {
     assert.equal(sqlAtResponse.at(-1), 'COMMIT')
     assert.equal(db.orders.length, 1)
     assert.deepEqual(db.history.map((h) => [h.status, h.actor]), [['pending', 'customer']])
-    assert.match(res.body.order.id, /^DH-\d{6}-[0-9A-F]{8}$/)
+    assert.match(res.body.order.id, /^CA-\d{6}-[0-9A-F]{8}$/)
     assert.equal(res.headers['cache-control'], 'no-store')
   })
 

@@ -5,6 +5,9 @@ import { MENU } from '../../frontend/src/content/menu.js'
 import { orderableMenu } from '../../frontend/src/lib/homeMenu.js'
 import { mergeContent, sanitizeSection } from '../../frontend/src/lib/contentSchema.js'
 
+/** Saved content older than this is from the previous brand and never shown. */
+const REBRAND_AT = '2026-12-17T00:00:00+05:30'
+
 /*
  * Site content lives in one row per section. The public site reads it, and so does
  * the ordering API: a price edited in the admin panel must be the price a customer
@@ -13,7 +16,8 @@ import { mergeContent, sanitizeSection } from '../../frontend/src/lib/contentSch
 /** Saved sections only; reads go to the database so serverless instances cannot serve stale edits. */
 export async function getOverrides() {
   try {
-    const { rows } = await query('SELECT key, value FROM site_content')
+    // Rows saved before the Cafe Adda 18 rebrand belong to the previous site (Didar Heshel) and are ignored.
+    const { rows } = await query('SELECT key, value FROM site_content WHERE updated_at >= $1', [REBRAND_AT])
     return Object.fromEntries(rows.map((row) => [row.key, row.value]))
   } catch (error) {
     if (!isMissingTable(error)) throw error

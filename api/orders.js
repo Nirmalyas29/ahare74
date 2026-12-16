@@ -13,7 +13,7 @@ const UUID = /^[0-9a-f]{8}-([0-9a-f]{4}-){3}[0-9a-f]{12}$/i
 const COLUMNS = `id, status, customer_name, phone, address, to_char(preferred_date,'YYYY-MM-DD') AS preferred_date,
   preferred_time::text, instructions, items, total::float8`
 const BY_REQUEST = `SELECT ${COLUMNS} FROM orders WHERE request_id = $1`
-const newId = (now) => `DH-${indiaNow(now).slice(2, 10).replaceAll('-', '')}-${randomBytes(4).toString('hex').toUpperCase()}`
+const newId = (now) => `CA-${indiaNow(now).slice(2, 10).replaceAll('-', '')}-${randomBytes(4).toString('hex').toUpperCase()}`
 
 /** POST /api/orders — saves one order. Success is returned only after the database commits. */
 export default async function handler(req, res) {
